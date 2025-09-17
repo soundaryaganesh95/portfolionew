@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Hover effects for cards */
+    .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="p-3" style="background-color: rgb(232, 213, 213);">
+
+  <div class="container">
+    <h2 class="text-center mb-4">My Portfolio</h2>
+
+    <!-- Filter Buttons -->
+    <div class="d-flex justify-content-center mb-4">
+      <div class="btn-group" >
+        <button type="button" class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="web">Web</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="app">App</button>
+        <button type="button" class="btn btn-outline-primary" data-filter="design">Design</button>
+      </div>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="row g-4">
+      <div class="col-md-4 portfolio-item web">
+        <div class="card">
+          <img src="download1.png" class="card-img-top" alt="Web Project">
+          <div class="card-body">
+            <h5 class="card-title">Event Task Flow</h5>
+            <p class="card-text">Event Task Flow is a project designed to streamline the planning and management of events by organizing tasks efficiently. It helps users create, assign, and track tasks related to an event, ensuring that every detail is completed on time. From sending invitations and managing registrations to coordinating vendors and scheduling activities, the app provides a clear workflow that reduces confusion and improves productivity. With features like task prioritization, notifications, and progress tracking, Event Task Flow ensures that events are executed smoothly, on schedule, and with minimal stress, making it an essential tool for organizers and teams.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 portfolio-item app">
+        <div class="card">
+          <img src="download6.jpg" class="card-img-top" alt="App Project">
+          <div class="card-body">
+            <h5 class="card-title">GroceryGo</h5>
+            <p class="card-text">GroceryGo is a smart grocery management project designed to simplify shopping and household inventory tracking. It allows users to create and organize shopping lists, categorize items, set reminders for purchases, and monitor pantry stock to avoid running out of essentials. Some versions also include features like price comparisons, budget tracking, and recipe suggestions, making grocery planning more efficient and cost-effective. GroceryGo aims to save time, reduce food waste, and help users manage their groceries with ease, making everyday shopping and meal preparation more organized and stress-free.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 portfolio-item design">
+        <div class="card">
+          <img src="download3.png" class="card-img-top" alt="Design Project">
+          <div class="card-body">
+            <h5 class="card-title">PixelPerfect</h5>
+            <p class="card-text">PixelPerfect is a design-focused project aimed at providing a powerful and intuitive platform for graphic designers and digital artists. It allows users to create, edit, and enhance images with precision, offering tools for drawing, layering, color adjustment, and typography. With features like real-time previews, customizable templates, and collaborative design options, PixelPerfect helps users produce high-quality visuals efficiently. The project emphasizes creativity, accuracy, and user-friendliness, making it an ideal solution for professionals and hobbyists who want to bring their digital design ideas to life.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 portfolio-item web">
+        <div class="card">
+          <img src="download2.png" class="card-img-top" alt="Web Project">
+          <div class="card-body">
+            <h5 class="card-title">LearnSphere</h5>
+            <p class="card-text"></p>
+          </div>LearnSphere is a comprehensive online course project designed to provide an interactive and user-friendly learning platform. It allows users to browse, enroll in, and complete courses across various subjects, all in one place. The platform supports features like video lectures, quizzes, progress tracking, and discussion forums, enabling learners to study at their own pace while engaging with instructors and peers. LearnSphere aims to make education accessible, organized, and engaging, helping users acquire new skills, enhance knowledge, and achieve their personal or professional learning goals efficiently.
+        </div>
+      </div>
+      <div class="col-md-4 portfolio-item app">
+        <div class="card">
+          <img src="download7.jpg" class="card-img-top" alt="App Project">
+          <div class="card-body">
+            <h5 class="card-title">FitTrack</h5>
+            <p class="card-text">FitTrack is a comprehensive fitness and health monitoring project designed to help users maintain a healthy lifestyle. It allows users to track workouts, monitor daily activity, log nutrition, and set personal fitness goals. The app can provide progress reports, reminders, and motivational insights to keep users engaged and consistent. With features like exercise tutorials, calorie tracking, and performance analytics, FitTrack empowers users to take control of their health, stay motivated, and achieve their fitness objectives efficiently and effectively.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 portfolio-item design">
+        <div class="card">
+          <img src="download5.jpg" class="card-img-top" alt="Design Project">
+          <div class="card-body">
+            <h5 class="card-title">DesignDock</h5>
+            <p class="card-text">DesignDock is a collaborative design project that provides a centralized platform for creative teams to work together on digital projects. It enables users to create, share, and edit designs in real time, streamlining the workflow for UI/UX, graphic design, and prototyping tasks. With features like version control, comment threads, templates, and asset management, DesignDock ensures seamless communication and organization among team members. The project focuses on enhancing productivity, fostering creativity, and simplifying the design process, making it an essential tool for both professional designers and creative teams.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Simple filtering
+    const buttons = document.querySelectorAll("[data-filter]");
+    const items = document.querySelectorAll(".portfolio-item");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        // remove active class
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.getAttribute("data-filter");
+
+        items.forEach(item => {
+          if (filter === "all" || item.classList.contains(filter)) {
+            item.style.display = "block";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
